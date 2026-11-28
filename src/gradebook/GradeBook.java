@@ -133,15 +133,23 @@ public class GradeBook {
     }
 
     /*
-     * Validates an individual score.
+     * Shared range check used by validateScore and letterGrade.
      */
-    public void validateScore(double score) {
+    private void checkScoreRange(double score) {
 
-        if (score < 0 || score > 100) {
+        if (score < MIN_SCORE || score > MAX_SCORE) {
             throw new IllegalArgumentException(
                     "Score must be between 0 and 100"
             );
         }
+    }
+
+    /*
+     * Validates an individual score.
+     */
+    public void validateScore(double score) {
+
+        checkScoreRange(score);
     }
 
     /*
@@ -219,11 +227,7 @@ public class GradeBook {
      */
     public String letterGrade(double score) {
 
-        if (score < 0 || score > 100) {
-            throw new IllegalArgumentException(
-                    "Score must be between 0 and 100"
-            );
-        }
+        checkScoreRange(score);
 
         if (score >= GRADE_A_MIN) {
             return "A";
