@@ -5,6 +5,11 @@ import java.util.List;
 
 public class GradeBook {
 
+    private static final int MIN_SCORES = 1;
+    private static final int MAX_SCORES = 6;
+    private static final double MIN_SCORE = 0;
+    private static final double MAX_SCORE = 100;
+
     private static final double GRADE_A_MIN = 90;
     private static final double GRADE_B_MIN = 80;
     private static final double GRADE_C_MIN = 70;
@@ -118,7 +123,7 @@ public class GradeBook {
         /*
          * Maximum 6 scores are allowed.
          */
-        if (registeredStudent.getScores().size() >= 6) {
+        if (registeredStudent.getScores().size() >= MAX_SCORES) {
             throw new IllegalArgumentException(
                     "Student cannot have more than 6 scores"
             );
@@ -178,7 +183,7 @@ public class GradeBook {
 
         int count = student.getScores().size();
 
-        if (count < 1 || count > 6) {
+        if (count < MIN_SCORES || count > MAX_SCORES) {
             throw new IllegalArgumentException(
                     "Student must have between 1 and 6 scores"
             );
