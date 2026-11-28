@@ -94,3 +94,44 @@ The complete set of boundary test values is:
 49, 50, 51
 ```
 
+## Mutation Check
+
+To confirm that the BVA tests really detect off-by-one defects, one comparison in `GradeBook.letterGrade()` was changed temporarily:
+
+```java
+// original
+if (score >= 80) { return "B"; }
+// mutant
+if (score > 80)  { return "B"; }
+```
+
+| Suite | Result with the mutant |
+|---|---|
+| EP tests (`TestLetterGrade`, `TestScoreCount`, `TestValidateName`) | **14 / 14 passed** – the defect was not detected |
+| BVA tests (`testLetterGradeBVA`) | **1 of 3 failed** – `testLetterGradeInvalidBVA()` reported `expected: <B> but was: <C>` |
+
+The EP representative for the B class is 85, which is unaffected by the change, so EP stays green. The BVA value 80 sits exactly on the C/B boundary, so BVA fails immediately. The mutation was then reverted and the full suite re-run green.
+
+Observation: the failing test method is named `testLetterGradeInvalidBVA` although it exercises the valid grade-boundary values; renaming it (for example `testLetterGradeValidBVA`) would make failures easier to read.
+
+## BVA Run Summary
+
+```bash
+java -jar lib/junit-platform-console-standalone-1.10.2.jar execute \
+  --class-path "out:lib/mockito-core-5.18.0.jar:lib/byte-buddy-1.15.11.jar:lib/byte-buddy-agent-1.15.11.jar:lib/objenesis-3.3.jar" \
+  --select-class testLetterGradeBVA --select-class TestScoreCountBVA --select-class TestNameLengthBVA \
+  --details=summary
+```
+
+```text
+[         8 containers found      ]
+[         8 containers successful ]
+[         0 containers failed     ]
+[        14 tests found           ]
+[        14 tests successful      ]
+[         0 tests failed          ]
+```
+
+## EP vs BVA
+
+EP answers "is each class handled correctly?" by testing one representative per class. BVA answers "is the edge between two classes in the right place?" by testing the values just below, on and just above each boundary. The mutation check above shows the difference in practice: the same defect passed every EP test and was caught by the first BVA test that touched value 80. The two techniques are complementary, and a small combined suite gives strong coverage.
