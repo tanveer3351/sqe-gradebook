@@ -10,6 +10,17 @@ import static org.junit.jupiter.api.Assertions.*;
 
 public class TestRanking {
 
+    /*
+     * Builds a student with the given scores.
+     */
+    private Student studentWith(String name, String rollNo, double... scores) {
+        Student student = new Student(name, rollNo);
+        for (double score : scores) {
+            student.addScore(score);
+        }
+        return student;
+    }
+
     @Test
     void testRankStudentsEmptyRoster() {
         Roster roster = new Roster();
@@ -20,8 +31,7 @@ public class TestRanking {
     @Test
     void testRankStudentsSingleStudent() {
         Roster roster = new Roster();
-        Student ali = new Student("Ali", "001");
-        ali.addScore(80);
+        Student ali = studentWith("Ali", "001", 80);
         roster.addStudent(ali);
 
         assertEquals(List.of(ali), Ranking.rankStudents(roster));
@@ -30,12 +40,9 @@ public class TestRanking {
     @Test
     void testRankStudentsSortedByAverageDescending() {
         Roster roster = new Roster();
-        Student low = new Student("Low", "001");
-        low.addScore(50);
-        Student high = new Student("High", "002");
-        high.addScore(95);
-        Student mid = new Student("Mid", "003");
-        mid.addScore(75);
+        Student low = studentWith("Low", "001", 50);
+        Student high = studentWith("High", "002", 95);
+        Student mid = studentWith("Mid", "003", 75);
         roster.addStudent(low);
         roster.addStudent(high);
         roster.addStudent(mid);
