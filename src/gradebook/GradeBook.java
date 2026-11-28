@@ -33,7 +33,9 @@ public class GradeBook {
     try {
         fileWriter.write(filename, content.toString());
     } catch (java.io.IOException e) {
-        e.printStackTrace();
+        throw new GradeBookIOError(
+                "Failed to save GradeBook to file: " + filename, e
+        );
     }
     }
 
