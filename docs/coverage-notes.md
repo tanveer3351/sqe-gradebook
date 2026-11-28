@@ -189,3 +189,77 @@ The baseline coverage analysis identified three classes requiring additional tes
 The analysis also demonstrated that executing a method indirectly during test setup does not necessarily verify its expected behavior. Additional tests should target uncovered lines, conditional branches, and important error-handling paths.
 
 These findings will guide the test improvements in Task 3.
+
+---
+
+## Task 3: Close the Coverage Gaps
+
+The three weakest classes found in Task 2 were each given targeted tests (committed earlier as `test: improve coverage for GradeBook and Student` and in `TestDefaultGradeBookFileWriter`):
+
+| Weak class (Task 2) | Test class | What it covers |
+|---|---|---|
+| `DefaultGradeBookFileWriter` | `TestDefaultGradeBookFileWriter` | The real `write()` method, using a temporary file, so the `Path.of()` / `Files.writeString()` path is executed instead of being mocked |
+| `Student` | `TestStudent` | Getters/setters, `addScore()` validation (the error branch), and `clearScores()` |
+| `GradeBook` | `TestGradeBookAdditional` | Untested error paths and conditional branches (null student, unregistered student, score and count validation) |
+
+### Final results
+
+The suite was re-run with the JaCoCo agent and report CLI (same commands as the `Build` workflow). 58 tests, 0 failures.
+
+| Metric | Baseline | Final |
+|---|---:|---:|
+| Instructions | 85.71% | 100% |
+| Lines | 84.87% | 100% |
+| Branches | 86.21% | 100% |
+
+| Java Class | Instruction (baseline → final) | Branch (baseline → final) | Line (baseline → final) |
+|---|---|---|---|
+| GradeBook | 89% → 100% | 88% → 100% | 90.24% → 100% |
+| Student | 69% → 100% | 50% → 100% | 55.56% → 100% |
+| DefaultGradeBookFileWriter | 23% → 100% | N/A | 33.33% → 100% |
+| Roster | 94% → 100% | 100% → 100% | 92.86% → 100% |
+| GradeBookIOError | 100% → 100% | N/A | 100% → 100% |
+
+### Last two gaps
+
+After the three classes were tested, two spots were still open: `Roster.getStudents()` (no test called the getter) and the loop in `GradeBook.addStudent()`, where no test added a second student with a *different* roll number, so the "roll numbers differ" branch (`GradeBook.java:63`) and the loop's closing line (`GradeBook.java:68`) were never executed. Two small tests (`testAddStudentsWithDifferentRollNumbers` and `testGetStudentsReturnsAddedStudents`) closed both, giving 100% line and branch coverage. Note that 100% coverage does not mean the tests are good enough; see Task 4.
+
+## Task 4: Coverage vs. Quality
+
+### The weak test
+
+`TestAddScoreParameterized.testAddScoreEdgeCases` ran `gradeBook.addScore(...)` for the valid cases but only wrapped it in `assertDoesNotThrow(...)`. The line was fully covered, yet the test never checked that the score was stored.
+
+### Proof that it was a coverage trap
+
+`GradeBook.addScore()` was changed temporarily so that the line `registeredStudent.addScore(score);` stored nothing (a mutant):
+
+| Version of the test | Result against the mutant |
+|---|---|
+| Original (`assertDoesNotThrow`) | **6 / 6 passed** – the defect was invisible and coverage still looked complete |
+| Strengthened (asserts size and stored value) | **2 failed**, 4 passed – the defect is detected |
+
+### The fix
+
+The test now records the score count before the call and asserts, for valid scores, that the count increased by one and that the stored value equals the input, and, for rejected scores, that nothing was stored. The mutant was removed afterwards and the full suite passed again (56 / 56 at that point; 58 after the last two tests).
+
+**Why "coverage trap":** coverage only shows that a line was executed. A test that does not check the outcome gives the same coverage as one that does, so a high percentage can hide a missing check.
+
+## Task 5: Enforce a Threshold
+
+The `Build` workflow (`.github/workflows/build.yml`) already contains the step **Enforce 85% Line Coverage**. It reads `coverage-report-app/jacoco.xml`, calculates the line percentage and calls `SystemExit` (non-zero exit code) when it is below 85, which fails the job.
+
+### Checking that it really fails
+
+Three test classes were left out temporarily (`TestDefaultGradeBookFileWriter`, `TestStudent`, `TestGradeBookAdditional`) and the same coverage calculation was run:
+
+| Run | Line coverage | Gate (85%) |
+|---|---:|---|
+| Full suite | 100.00% | Passed (exit 0) |
+| Without the three classes | 85.71% | **Failed (exit 1)** |
+
+The test files were restored afterwards. The current threshold (85%) is below the achieved 100.00%, so there is room for normal changes, while removing meaningful tests makes the build fail.
+
+## Before / After Evidence
+
+Before: `docs/screenshots/task1-baseline-coverage.png` and `docs/screenshots/task1-per-file-coverage.png`. For the "after" screenshot, open the JaCoCo HTML report (or the SonarCloud coverage tab) for this branch and save it as `docs/screenshots/task3-final-coverage.png`.
