@@ -1,5 +1,6 @@
 package gradebook;
 
+import java.io.IOException;
 import java.util.ArrayList;
 import java.util.List;
 
@@ -9,6 +10,8 @@ public class GradeBook {
     private static final int MAX_SCORES = 6;
     private static final double MIN_SCORE = 0;
     private static final double MAX_SCORE = 100;
+
+    private static final String STUDENT_NULL_MESSAGE = "Student cannot be null";
 
     private static final int MAX_NAME_LENGTH = 50;
     private static final String NAME_PATTERN = "[A-Za-z -]+";
@@ -45,7 +48,7 @@ public class GradeBook {
 
     try {
         fileWriter.write(filename, content.toString());
-    } catch (java.io.IOException e) {
+    } catch (IOException e) {
         throw new GradeBookIOError(
                 "Failed to save GradeBook to file: " + filename, e
         );
@@ -67,7 +70,7 @@ public class GradeBook {
 
         if (student == null) {
             throw new IllegalArgumentException(
-                    "Student cannot be null"
+                    STUDENT_NULL_MESSAGE
             );
         }
 
@@ -105,7 +108,7 @@ public class GradeBook {
 
         if (student == null) {
             throw new IllegalArgumentException(
-                    "Student cannot be null"
+                    STUDENT_NULL_MESSAGE
             );
         }
 
