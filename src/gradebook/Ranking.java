@@ -30,6 +30,6 @@ public class Ranking {
                 .comparingDouble(
                         (Student student) -> gradeBook.avgScores(student))
                 .reversed()
-                .thenComparing(Student::getName);
+                .thenComparing(Student::getName, String.CASE_INSENSITIVE_ORDER);
     }
 }
