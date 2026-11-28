@@ -14,15 +14,22 @@ public class Ranking {
      */
     public static List<Student> rankStudents(Roster roster) {
 
-        GradeBook gradeBook = new GradeBook();
         List<Student> ranked = new ArrayList<>(roster.getStudents());
 
-        ranked.sort(
-                Comparator.comparingDouble(
-                        (Student student) -> gradeBook.avgScores(student))
-                        .reversed()
-                        .thenComparing(Student::getName));
+        ranked.sort(rankingOrder(new GradeBook()));
 
         return ranked;
+    }
+
+    /*
+     * Highest average first, then name as the tie-breaker.
+     */
+    private static Comparator<Student> rankingOrder(GradeBook gradeBook) {
+
+        return Comparator
+                .comparingDouble(
+                        (Student student) -> gradeBook.avgScores(student))
+                .reversed()
+                .thenComparing(Student::getName);
     }
 }
