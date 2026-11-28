@@ -5,6 +5,11 @@ import java.util.List;
 
 public class GradeBook {
 
+    private static final double GRADE_A_MIN = 90;
+    private static final double GRADE_B_MIN = 80;
+    private static final double GRADE_C_MIN = 70;
+    private static final double GRADE_D_MIN = 60;
+
     private List<Student> students;
     private GradeBookFileWriter fileWriter;
 
@@ -215,19 +220,19 @@ public class GradeBook {
             );
         }
 
-        if (score >= 90) {
+        if (score >= GRADE_A_MIN) {
             return "A";
         }
 
-        if (score >= 80) {
+        if (score >= GRADE_B_MIN) {
             return "B";
         }
 
-        if (score >= 70) {
+        if (score >= GRADE_C_MIN) {
             return "C";
         }
 
-        if (score >= 60) {
+        if (score >= GRADE_D_MIN) {
             return "D";
         }
 
