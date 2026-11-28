@@ -2,6 +2,12 @@
 
 SQE GradeBook is a Java-based student grade management project developed as part of the **Software Quality Engineering (SQE)** course. The project focuses on managing student information and scores while applying software quality engineering practices, testing techniques, and defect management.
 
+## Build Status
+
+[![Java Tests](https://github.com/tanveer3351/sqe-gradebook/actions/workflows/java-tests.yml/badge.svg)](https://github.com/tanveer3351/sqe-gradebook/actions/workflows/java-tests.yml)
+[![Build](https://github.com/tanveer3351/sqe-gradebook/actions/workflows/build.yml/badge.svg)](https://github.com/tanveer3351/sqe-gradebook/actions/workflows/build.yml)
+[![Quality Gate Status](https://sonarcloud.io/api/project_badges/measure?project=tanveer3351_sqe-gradebook&metric=alert_status)](https://sonarcloud.io/summary/new_code?id=tanveer3351_sqe-gradebook)
+
 ## Project Objectives
 
 - Manage student records and scores.
