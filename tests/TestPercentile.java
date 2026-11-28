@@ -26,4 +26,15 @@ public class TestPercentile {
 
         assertEquals(0.0, Percentile.percentile(low, roster), 0.001);
     }
+
+    @Test
+    void testHighestStudentIs100thPercentile() {
+        Roster roster = new Roster();
+        Student low = studentWith("Low", "001", 40);
+        Student high = studentWith("High", "002", 90);
+        roster.addStudent(low);
+        roster.addStudent(high);
+
+        assertEquals(100.0, Percentile.percentile(high, roster), 0.001);
+    }
 }

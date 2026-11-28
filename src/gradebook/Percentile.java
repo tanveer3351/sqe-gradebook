@@ -10,6 +10,6 @@ public class Percentile {
                 c++;
             }
         }
-        return (double) c / r.getStudents().size() * 100;
+        return (double) c / (r.getStudents().size() - 1) * 100;
     }
 }
