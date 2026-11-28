@@ -10,7 +10,7 @@ public class Ranking {
      * Returns the students of the roster as a new list.
      * The roster's own list is never modified.
      * Students are sorted by average score, highest first.
-     * Students with equal averages are ordered by name.
+     * Students with equal averages are ordered by name, ignoring case.
      */
     public static List<Student> rankStudents(Roster roster) {
 
@@ -22,7 +22,8 @@ public class Ranking {
     }
 
     /*
-     * Highest average first, then name as the tie-breaker.
+     * Highest average first, then name (ignoring upper/lower case)
+     * as the tie-breaker.
      */
     private static Comparator<Student> rankingOrder(GradeBook gradeBook) {
 
