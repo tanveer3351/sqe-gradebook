@@ -53,3 +53,33 @@ Names containing spaces and hyphens are valid because both characters are explic
 ### EP Limitation
 
 Equivalence Partitioning reduces the number of test cases by selecting representative values from groups of inputs expected to behave similarly. However, EP can miss defects at the exact boundaries between classes, such as 59/60 or 69/70. Therefore, Boundary Value Analysis will be used in Lab 6 to test values at and around these boundaries.
+
+---
+
+## Test Run Results
+
+The three EP test classes (`TestLetterGrade`, `TestScoreCount`, `TestValidateName`) were compiled with `javac` and run with the JUnit Platform console launcher:
+
+```bash
+java -jar lib/junit-platform-console-standalone-1.10.2.jar execute \
+  --class-path "out:lib/mockito-core-5.18.0.jar:lib/byte-buddy-1.15.11.jar:lib/byte-buddy-agent-1.15.11.jar:lib/objenesis-3.3.jar" \
+  --select-class TestLetterGrade --select-class TestScoreCount --select-class TestValidateName \
+  --details=summary
+```
+
+```text
+[        10 containers found      ]
+[         0 containers skipped    ]
+[        10 containers started    ]
+[         0 containers aborted    ]
+[        10 containers successful ]
+[         0 containers failed     ]
+[        14 tests found           ]
+[         0 tests skipped         ]
+[        14 tests started         ]
+[         0 tests aborted         ]
+[        14 tests successful      ]
+[         0 tests failed          ]
+```
+
+All 14 EP tests pass (valid classes, invalid-low/invalid-high scores, the 0 / 3 / 8 score-count classes, and the name classes N1–N5).
