@@ -49,4 +49,15 @@ public class TestRanking {
 
         assertEquals(List.of(high, mid, low), Ranking.rankStudents(roster));
     }
+
+    @Test
+    void testRankStudentsTieBrokenAlphabeticallyByName() {
+        Roster roster = new Roster();
+        Student sara = studentWith("Sara", "001", 80, 90);
+        Student ali = studentWith("Ali", "002", 85, 85);
+        roster.addStudent(sara);
+        roster.addStudent(ali);
+
+        assertEquals(List.of(ali, sara), Ranking.rankStudents(roster));
+    }
 }
