@@ -107,6 +107,8 @@ public class TestAddScoreParameterized {
             }
         }
 
+        final int scoreCountBefore = testStudent.getScores().size();
+
         if (shouldThrow) {
 
             assertThrows(
@@ -114,11 +116,16 @@ public class TestAddScoreParameterized {
                 () -> gradeBook.addScore(testStudent, score)
             );
 
+            // A rejected score must not be stored.
+            assertEquals(scoreCountBefore, testStudent.getScores().size());
+
         } else {
 
-            assertDoesNotThrow(
-                () -> gradeBook.addScore(testStudent, score)
-            );
+            gradeBook.addScore(testStudent, score);
+
+            // The accepted score must really be stored, not just "no exception".
+            assertEquals(scoreCountBefore + 1, student.getScores().size());
+            assertEquals(score, student.getScores().get(scoreCountBefore));
         }
     }
 }
