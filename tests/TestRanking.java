@@ -60,4 +60,15 @@ public class TestRanking {
 
         assertEquals(List.of(ali, sara), Ranking.rankStudents(roster));
     }
+
+    @Test
+    void testRankStudentsTieBreakIgnoresNameCase() {
+        Roster roster = new Roster();
+        Student zara = studentWith("Zara", "001", 80);
+        Student adnan = studentWith("adnan", "002", 80);
+        roster.addStudent(zara);
+        roster.addStudent(adnan);
+
+        assertEquals(List.of(adnan, zara), Ranking.rankStudents(roster));
+    }
 }
