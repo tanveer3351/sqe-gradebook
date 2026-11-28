@@ -26,4 +26,20 @@ public class TestRanking {
 
         assertEquals(List.of(ali), Ranking.rankStudents(roster));
     }
+
+    @Test
+    void testRankStudentsSortedByAverageDescending() {
+        Roster roster = new Roster();
+        Student low = new Student("Low", "001");
+        low.addScore(50);
+        Student high = new Student("High", "002");
+        high.addScore(95);
+        Student mid = new Student("Mid", "003");
+        mid.addScore(75);
+        roster.addStudent(low);
+        roster.addStudent(high);
+        roster.addStudent(mid);
+
+        assertEquals(List.of(high, mid, low), Ranking.rankStudents(roster));
+    }
 }
