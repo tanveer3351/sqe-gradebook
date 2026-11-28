@@ -55,4 +55,14 @@ void testClassAverageMultipleStudents() {
 
     assertEquals(85.0, roster.class_average());
     }
+
+    @Test
+    void testGetStudentsReturnsAddedStudents() {
+
+        Student student = new Student("Ali", "001");
+        roster.addStudent(student);
+
+        assertEquals(1, roster.getStudents().size());
+        assertSame(student, roster.getStudents().get(0));
+    }
 }
