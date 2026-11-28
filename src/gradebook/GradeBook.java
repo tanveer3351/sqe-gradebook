@@ -10,6 +10,9 @@ public class GradeBook {
     private static final double MIN_SCORE = 0;
     private static final double MAX_SCORE = 100;
 
+    private static final int MAX_NAME_LENGTH = 50;
+    private static final String NAME_PATTERN = "[A-Za-z -]+";
+
     private static final double GRADE_A_MIN = 90;
     private static final double GRADE_B_MIN = 80;
     private static final double GRADE_C_MIN = 70;
@@ -209,13 +212,13 @@ public class GradeBook {
             );
         }
 
-        if (name.length() > 50) {
+        if (name.length() > MAX_NAME_LENGTH) {
             throw new IllegalArgumentException(
                     "Name cannot exceed 50 characters"
             );
         }
 
-        if (!name.matches("[A-Za-z -]+")) {
+        if (!name.matches(NAME_PATTERN)) {
             throw new IllegalArgumentException(
                     "Name can contain only letters, spaces, and hyphens"
             );
