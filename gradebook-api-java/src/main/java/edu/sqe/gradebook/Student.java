@@ -1,5 +1,6 @@
 package edu.sqe.gradebook;
 
+import com.fasterxml.jackson.annotation.JsonIgnore;
 import java.util.ArrayList;
 import java.util.List;
 
@@ -15,6 +16,8 @@ public class Student {
 
     public String getStudentId() { return studentId; }
     public String getName() { return name; }
+    // Internal data: the contract exposes only the average, not the raw scores.
+    @JsonIgnore
     public List<Integer> getScores() { return scores; }
     public void addScore(int score) { scores.add(score); }
 
