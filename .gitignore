@@ -29,3 +29,5 @@ coverage-report-app/
 
 # JaCoCo execution data
 coverage.exec
+# Maven build output (gradebook-api-java)
+target/
