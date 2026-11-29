@@ -1,5 +1,6 @@
 package edu.sqe.gradebook;
 
+import java.util.List;
 import java.util.Map;
 import java.util.regex.Pattern;
 import org.springframework.http.HttpStatus;
@@ -33,5 +34,35 @@ public class GradebookController {
             throw new ApiException(HttpStatus.BAD_REQUEST, "score is required and must be an integer");
         Student s = service.recordScore(studentId, score);
         return Map.of("studentId", s.getStudentId(), "score", score, "average", s.getAverage());
+    }
+
+    @GetMapping("/students")
+    public List<Student> allStudents() {
+        return service.allStudents();
+    }
+
+    @GetMapping("/students/{studentId}")
+    public Student getStudent(@PathVariable String studentId) {
+        return service.getStudent(studentId);
+    }
+
+    @GetMapping("/students/{studentId}/grade")
+    public Map<String, Object> grade(@PathVariable String studentId) {
+        Student s = service.getStudent(studentId);
+        if (s.getScores().isEmpty())
+            throw new ApiException(HttpStatus.BAD_REQUEST, "no scores recorded for " + studentId);
+        int average = s.getAverage();
+        return Map.of("studentId", s.getStudentId(),
+                      "average", average,
+                      "letter", GradebookService.letterGrade(average));
+    }
+
+    @GetMapping("/grade-scale")
+    public Map<String, Object> gradeScale(@RequestParam int score) {
+        try {
+            return Map.of("score", score, "letter", GradebookService.letterGrade(score));
+        } catch (IllegalArgumentException e) {
+            throw new ApiException(HttpStatus.BAD_REQUEST, e.getMessage());
+        }
     }
 }
