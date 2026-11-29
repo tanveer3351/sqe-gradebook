@@ -17,6 +17,11 @@ public class GradeBook {
     this.fileWriter = fileWriter;
     }
 
+    /*
+     * Saves every student as name,rollNo,average (one per line).
+     * Throws GradeBookIOError if the file cannot be written
+     * (the low-level IOException is wrapped as the cause).
+     */
     public void save_to_file(String filename) {
 
     StringBuilder content = new StringBuilder();
