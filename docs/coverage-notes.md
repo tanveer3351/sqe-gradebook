@@ -251,14 +251,15 @@ The `Build` workflow (`.github/workflows/build.yml`) already contains the step *
 
 ### Checking that it really fails
 
-Three test classes were left out temporarily (`TestDefaultGradeBookFileWriter`, `TestStudent`, `TestGradeBookAdditional`) and the same coverage calculation was run:
+Test classes were left out temporarily and the same coverage calculation was run each time:
 
 | Run | Line coverage | Gate (85%) |
 |---|---:|---|
 | Full suite | 100.00% | Passed (exit 0) |
-| Without the three classes | 85.71% | **Failed (exit 1)** |
+| Without `TestDefaultGradeBookFileWriter`, `TestStudent`, `TestGradeBookAdditional` | 85.71% | Passed (exit 0), but only just |
+| Also without `TestClassAverage` | 73.95% | **Failed (exit 1)** |
 
-The test files were restored afterwards. The current threshold (85%) is below the achieved 100.00%, so there is room for normal changes, while removing meaningful tests makes the build fail.
+The test files were restored afterwards. The threshold (85%) sits well below the achieved 100%, so ordinary changes do not break the build, but removing meaningful tests does. The middle row also shows why a fixed percentage is only a guard: the build stays green until a lot of testing has been lost.
 
 ## Before / After Evidence
 
