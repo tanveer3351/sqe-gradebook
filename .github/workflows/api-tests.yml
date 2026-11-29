@@ -1,0 +1,34 @@
+name: API Tests
+
+on:
+  push:
+    paths:
+      - 'gradebook-api-java/**'
+      - '.github/workflows/api-tests.yml'
+  pull_request:
+    paths:
+      - 'gradebook-api-java/**'
+      - '.github/workflows/api-tests.yml'
+
+jobs:
+  api-tests:
+    runs-on: ubuntu-latest
+
+    defaults:
+      run:
+        working-directory: gradebook-api-java
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Java
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+          cache: maven
+          cache-dependency-path: gradebook-api-java/pom.xml
+
+      - name: Run API tests
+        run: mvn -B verify
