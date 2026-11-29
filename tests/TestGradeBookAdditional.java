@@ -121,4 +121,15 @@ public class TestGradeBookAdditional {
             () -> gradeBook.addScore(null, 80)
         );
     }
+
+    @Test
+    void testAddStudentsWithDifferentRollNumbers() {
+        Student second = new Student("Sara Ahmed", "S002");
+
+        gradeBook.addStudent(student);
+        gradeBook.addStudent(second);
+
+        assertEquals(2, gradeBook.getStudents().size());
+        assertSame(second, gradeBook.findStudent("S002"));
+    }
 }
