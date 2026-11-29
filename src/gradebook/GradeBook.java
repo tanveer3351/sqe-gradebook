@@ -1,9 +1,25 @@
 package gradebook;
 
+import java.io.IOException;
 import java.util.ArrayList;
 import java.util.List;
 
 public class GradeBook {
+
+    private static final int MIN_SCORES = 1;
+    private static final int MAX_SCORES = 6;
+    private static final double MIN_SCORE = 0;
+    private static final double MAX_SCORE = 100;
+
+    private static final String STUDENT_NULL_MESSAGE = "Student cannot be null";
+
+    private static final int MAX_NAME_LENGTH = 50;
+    private static final String NAME_PATTERN = "[A-Za-z -]+";
+
+    private static final double GRADE_A_MIN = 90;
+    private static final double GRADE_B_MIN = 80;
+    private static final double GRADE_C_MIN = 70;
+    private static final double GRADE_D_MIN = 60;
 
     private List<Student> students;
     private GradeBookFileWriter fileWriter;
@@ -37,7 +53,7 @@ public class GradeBook {
 
     try {
         fileWriter.write(filename, content.toString());
-    } catch (java.io.IOException e) {
+    } catch (IOException e) {
         throw new GradeBookIOError(
                 "Failed to save GradeBook to file: " + filename, e
         );
@@ -59,7 +75,7 @@ public class GradeBook {
 
         if (student == null) {
             throw new IllegalArgumentException(
-                    "Student cannot be null"
+                    STUDENT_NULL_MESSAGE
             );
         }
 
@@ -97,7 +113,7 @@ public class GradeBook {
 
         if (student == null) {
             throw new IllegalArgumentException(
-                    "Student cannot be null"
+                    STUDENT_NULL_MESSAGE
             );
         }
 
@@ -118,7 +134,7 @@ public class GradeBook {
         /*
          * Maximum 6 scores are allowed.
          */
-        if (registeredStudent.getScores().size() >= 6) {
+        if (registeredStudent.getScores().size() >= MAX_SCORES) {
             throw new IllegalArgumentException(
                     "Student cannot have more than 6 scores"
             );
@@ -128,15 +144,23 @@ public class GradeBook {
     }
 
     /*
-     * Validates an individual score.
+     * Shared range check used by validateScore and letterGrade.
      */
-    public void validateScore(double score) {
+    private void checkScoreRange(double score) {
 
-        if (score < 0 || score > 100) {
+        if (score < MIN_SCORE || score > MAX_SCORE) {
             throw new IllegalArgumentException(
                     "Score must be between 0 and 100"
             );
         }
+    }
+
+    /*
+     * Validates an individual score.
+     */
+    public void validateScore(double score) {
+
+        checkScoreRange(score);
     }
 
     /*
@@ -178,7 +202,7 @@ public class GradeBook {
 
         int count = student.getScores().size();
 
-        if (count < 1 || count > 6) {
+        if (count < MIN_SCORES || count > MAX_SCORES) {
             throw new IllegalArgumentException(
                     "Student must have between 1 and 6 scores"
             );
@@ -196,13 +220,13 @@ public class GradeBook {
             );
         }
 
-        if (name.length() > 50) {
+        if (name.length() > MAX_NAME_LENGTH) {
             throw new IllegalArgumentException(
                     "Name cannot exceed 50 characters"
             );
         }
 
-        if (!name.matches("[A-Za-z -]+")) {
+        if (!name.matches(NAME_PATTERN)) {
             throw new IllegalArgumentException(
                     "Name can contain only letters, spaces, and hyphens"
             );
@@ -214,25 +238,21 @@ public class GradeBook {
      */
     public String letterGrade(double score) {
 
-        if (score < 0 || score > 100) {
-            throw new IllegalArgumentException(
-                    "Score must be between 0 and 100"
-            );
-        }
+        checkScoreRange(score);
 
-        if (score >= 90) {
+        if (score >= GRADE_A_MIN) {
             return "A";
         }
 
-        if (score >= 80) {
+        if (score >= GRADE_B_MIN) {
             return "B";
         }
 
-        if (score >= 70) {
+        if (score >= GRADE_C_MIN) {
             return "C";
         }
 
-        if (score >= 60) {
+        if (score >= GRADE_D_MIN) {
             return "D";
         }
 
